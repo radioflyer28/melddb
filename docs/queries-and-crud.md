@@ -1,5 +1,7 @@
 # Document queries and relational CRUD (S05/S06)
 
+[Documentation](README.md) / [API Reference](api-reference/README.md)
+
 All reads return detached values. Modifying a result never writes to storage.
 All writes are explicit and share the same transaction-owned handles as
 relationships. Gate B passed for the v0.1.0rc1 API; release qualification remains open.

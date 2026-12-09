@@ -1,5 +1,7 @@
 # Directed relationships
 
+[Documentation](README.md) / [API Reference](api-reference/README.md)
+
 Declare each relationship in a migration, fixing its source and target collection
 or managed table. Each has its own SQL edge table, endpoint foreign keys and a
 unique source/target pair. No object hydration or implicit persistence occurs.

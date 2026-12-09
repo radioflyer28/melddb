@@ -1,5 +1,7 @@
 # Backend contract during the alpha
 
+[Documentation](README.md) / [API Reference](api-reference/README.md)
+
 SQLite is the supported backend; package release decisions remain separate.
 PostgreSQL remains experimental, even where the shared tests pass.
 
