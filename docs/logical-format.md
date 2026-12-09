@@ -1,5 +1,7 @@
 # Logical format 1 and portability proof
 
+[Documentation](README.md) / [API Reference](api-reference/README.md)
+
 `db.export(new_path)` reads managed schema, migration history, documents, rows
 and edges in one read transaction. `db.import_into(path)` restores them into an
 empty database/schema in one write transaction. IDs, document versions and binary

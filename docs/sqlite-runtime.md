@@ -1,5 +1,7 @@
 # SQLite runtime configuration and maintenance
 
+[Documentation](README.md) / [API Reference](api-reference/README.md)
+
 MeldDB keeps SQLite configuration explicit without exposing its private driver
 connection. Journal mode is persistent database state; synchronous level and foreign
 key enforcement are settings on the live connection. Runtime reports return effective

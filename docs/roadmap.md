@@ -1,5 +1,7 @@
 # MeldDB future roadmap
 
+[Documentation](README.md) / [Contributor Guide](contributor-guide/README.md)
+
 Updated 2026-11-13; retains the original product discussion from 2026-09-10.
 This is a direction and decision record, not authorization to publish packages.
 

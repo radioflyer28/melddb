@@ -1,5 +1,7 @@
 # Explicit constraint validation
 
+[Documentation](README.md) / [API Reference](api-reference/README.md)
+
 `tx.validate_constraints()` checks pending constraints in a live write transaction
 and returns `None`. It never commits, retries or reconnects. Failure poisons the
 transaction even when caught. Ownership, read-only rejection and uncertain-outcome
