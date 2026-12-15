@@ -1,6 +1,6 @@
 # MeldDB future roadmap
 
-Updated 2026-11-13; retains the original product discussion from 2026-09-10.
+Updated 2026-12-15. This roadmap retains the original product discussion from 2026-09-10.
 This is a direction and decision record, not authorization to publish packages.
 
 ## Current checkpoint
@@ -11,12 +11,12 @@ proof until its capability matrix is complete. The runtime, application-owned
 SQL, bulk execution, PostgreSQL transaction safety, and pending-constraint
 validation contracts have been implemented, synced, archived, and pushed.
 
-Main commit `3ab9343c9b40e1c2f142a7af80c654ba9f69e42d` passed all 12
+Earlier commit `3ab9343c9b40e1c2f142a7af80c654ba9f69e42d` passed all 12
 [CI jobs](https://github.com/radioflyer28/melddb/actions/runs/43265227157),
 including Windows/Linux/macOS Python 3.12-3.14 and PostgreSQL 17/18 proof tests.
 MeldStore v0.1.0rc3 qualifies the exact provider revision
-`01e27441d7512f85663c8a86986429d62a69bff9`; later MeldDB commits contain
-spec archival and a test correction, with no production source differences.
+`01e27441d7512f85663c8a86986429d62a69bff9`. That revision predates the
+PostgreSQL JSON loader fix and expanded structural inspection.
 This does not announce a new MeldDB package release or close every historical
 release gate. [S11 release qualification](release-qualification.md) remains the
 record of that earlier candidate and its artifact hashes.
@@ -29,24 +29,18 @@ record of that earlier candidate and its artifact hashes.
    Compare direct SQLite, MeldDB SQLite and MeldDB PostgreSQL with the same
    workload. The full Windows/PostgreSQL 17/RustFS comparison passed on
    2026-11-13: 20.04 GB, 300,000 relationships, all three adapters, concurrency,
-   migration and recovery, including both SQLite cutovers. Its measured
-   consumer follow-up is bounded batch loading in `Store.find()`: repeated
-   per-record reads/schema checks amplify SQL calls, especially over PostgreSQL.
-   This can use existing public SQL; it does not require a new provider contract.
+   migration and recovery, including both SQLite cutovers. MeldStore subsequently
+   implemented bounded batch loading in `Store.find()` using existing public SQL.
    Its release qualification does not promote MeldDB's whole adapter.
-2. MeldDB's next provider feature should strengthen PostgreSQL structural
-   inspection. Current checks cover metadata version, migration checksums and
-   table existence; first define and test detection of missing or incompatible
-   managed columns, constraints and indexes. Keep application-owned objects
-   outside managed-schema ownership and report unsupported checks explicitly.
-3. Use that inspection foundation before expanding managed-schema migration.
+2. The experimental [PostgreSQL structural check](inspection-and-recovery.md#experimental-postgresql-checks)
+   covers creation-time managed columns, constraints and incoming indexes.
+   Applications continue to own validation of their SQL schemas.
+3. Extend inspection alongside each new managed-schema migration operation.
    Propose and qualify each additional capability against the backend matrix.
 
-A smaller provider cleanup candidate is replacing the per-connection JSON loader
-closure with a stable module-level loader while preserving portable-integer
-validation. Psycopg warns about closures and declines to cache them; that warning
-alone does not establish a measured leak. Qualify any future provider change
-separately before changing MeldStore's exact dependency pin.
+MeldDB now registers a stable JSON loader on each PostgreSQL connection,
+preserving portable-integer validation. Qualify provider changes separately
+before changing MeldStore's exact dependency pin.
 
 Coordinate provider findings through the `meld-platform` workset containing
 MeldDB, MeldStore and the local-only `meld-platform-specs` store. Implementation
