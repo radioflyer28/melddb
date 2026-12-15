@@ -6,7 +6,9 @@ recorded migrations and application-owned table names under `external_tables`.
 in one read transaction, returning `{"ok": bool, "errors": [...]}`. Neither
 operation repairs the inspected database or rewrites application records.
 
-SQLite checking includes:
+## SQLite checks
+
+SQLite checks cover the following areas.
 
 - Native integrity and foreign-key checks.
 - Migration operation validation and checksum verification.
@@ -23,19 +25,69 @@ with bounded violation details. Native integrity/FK failures also appear in
 `errors`. Unsupported/incomplete format metadata may prevent opening the database
 and raises `MigrationError` instead of returning a check report.
 
-This is conservative verification of library-generated structures. Equivalent
-handwritten DDL can be reported as changed; the checker does not prove arbitrary
-SQL equivalence. Column declaration order is preserved when comparing tables,
-since canonical metadata does not retain it. Extra application indexes are
-permitted; extra triggers on managed tables are reported because they can alter
+SQLite compares library-generated structures conservatively. Equivalent
+handwritten DDL can be reported as changed. Column declaration order is preserved
+when comparing tables, since canonical metadata does not retain it. Extra
+application indexes are permitted. SQLite reports extra triggers on managed tables because they can alter
 write behavior. External tables and their native logic are not audited against
 an application schema. Managed physical mappings are diagnostic, not stable
 foreign-key targets for application tables. The checker is not authentication against an attacker
 who can rewrite both the database and its metadata.
 
-PostgreSQL remains experimental: checks validate migration checksums and managed
-table existence, not full native structure or database integrity. Do not treat
-its report as equivalent to SQLite's report. S09 does not expand that boundary.
+## Experimental PostgreSQL checks
+
+Call `db.check()` on an idle handle, including one opened with `readonly=True`.
+It runs in a read transaction. Calling it inside an active transaction raises
+`OwnershipError` and prevents that transaction from committing. A database
+error during catalog access propagates through the normal rollback rules.
+If finalization is uncertain, close the quarantined handle and investigate
+the outcome before retrying. MeldDB performs no repairs or retries.
+
+The result keeps the same `ok` and `errors` fields. A successful check returns
+`{"ok": True, "errors": []}`, including when only application tables exist.
+The check verifies format metadata, migration checksums and managed mappings.
+In the active schema it requires ordinary tables with the declared columns,
+types and nullability. Physical column order and previously dropped columns
+do not matter. Scalar columns are nullable text, bigint, double precision,
+boolean or bytea. Record IDs are non-null text. Collection versions are
+non-null bigint, endpoints are non-null text, and document bodies and
+relationship properties are non-null jsonb.
+
+A missing table retains `missing_table`. An inconsistent mapping produces
+`physical_mapping`. For component findings, `name` identifies the physical
+owner and `type` and `component` identify the problem. For example, dropping a
+declared column named `a` produces `missing_structure` with `type="column"` and
+`component="a"`. A different type produces `changed_structure`. Valid evolution
+rules outside the creation-only proof produce `unsupported_check` and
+`ok=False`. Malformed declarations produce `invalid_metadata`. Incomplete or
+unsupported format metadata can still raise `MigrationError`.
+
+The PostgreSQL checker compares the following generated structures even when
+the tables contain no rows.
+
+| Structure | Required behavior |
+| --- | --- |
+| Primary keys | A single `id` on collections and scalar tables, or the ordered pair `(source_id, target_id)` on relationships |
+| Foreign keys | Both endpoints reference the declared records' IDs, with the declared restrict or cascade delete action |
+| Checks | Positive collection versions, JSON object bodies and properties, empty properties when disabled, and finite nullable floats |
+| Incoming relationship index | Valid, ready, non-unique B-tree on `(target_id, source_id)` with default ordering and operator classes, no predicate, expressions or included columns |
+
+Constraint findings use `type="constraint"` with components such as
+`primary_key`, `source_id_fk` and `target_id_fk`. A failed generated predicate
+uses `type="check"` and the affected column. A missing incoming index uses
+`type="index"` and the generated index name. PostgreSQL 18 also exposes
+constraint enforcement separately. An unvalidated or unenforced replacement
+cannot satisfy a required constraint.
+
+Run the check with a stable schema and access to the managed metadata.
+The checker compares server-rendered expressions against the forms MeldDB
+generates. Equivalent handwritten predicates can produce a finding. Additional
+application lookup indexes are allowed. Application DDL, trigger function
+bodies, data rows and native storage integrity remain outside this PostgreSQL
+check. A clean report does not establish SQLite-equivalent integrity or
+enable additional migration operations.
+See the [dated PostgreSQL verification results](evidence/postgresql-inspection-2026-12-15.md)
+for examples of drift tested on each server version.
 
 ## Read-oriented CLI
 

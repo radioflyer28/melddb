@@ -10,6 +10,11 @@ from .schema import Migration
 from .storage import TYPES
 from .values import encode, text
 
+POSTGRES_TYPES = {"text": "text", "integer": "bigint", "float": "double precision",
+                  "boolean": "boolean", "bytes": "bytea"}
+SQLITE_TYPES = {"text": "TEXT", "integer": "INTEGER", "float": "REAL",
+                "boolean": "INTEGER", "bytes": "BLOB"}
+
 
 def validate_operation(op):
     """Reject malformed declarations before executing any operation in a request."""
@@ -76,10 +81,7 @@ def create(db, spec):
             if column == "id" or typ not in TYPES:
                 raise ValidationError("Invalid column/type")
             col = quote(column)
-            types = {"text": "TEXT", "integer": "BIGINT" if be.pg else "INTEGER",
-                     "float": "DOUBLE PRECISION" if be.pg else "REAL",
-                     "boolean": "BOOLEAN" if be.pg else "INTEGER",
-                     "bytes": "BYTEA" if be.pg else "BLOB"}
+            types = POSTGRES_TYPES if be.pg else SQLITE_TYPES
             declaration = f"{col} {types[typ]}"
             if not be.pg:
                 checks = {"text": f"typeof({col})='text'",
