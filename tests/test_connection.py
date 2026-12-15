@@ -1,4 +1,5 @@
 """Connection setup must preserve stable errors and release acquired resources."""
+import os
 import sqlite3
 import sys
 from types import SimpleNamespace
@@ -12,6 +13,24 @@ from melddb.errors import ConnectionError, UnsupportedError
 
 class DriverError(Exception):
     pass
+
+
+@pytest.mark.skipif(not os.getenv("MELDDB_TEST_POSTGRES"), reason="PostgreSQL not configured")
+def test_postgres_json_decoding_across_connections(caplog):
+    caplog.set_level("WARNING", logger="psycopg")
+    for _ in range(2):
+        with melddb.connect(os.environ["MELDDB_TEST_POSTGRES"], readonly=True) as db:
+            row = db.sql(
+                "SELECT '[9007199254740991]'::json AS exact, '[1e20]'::jsonb AS expanded",
+                write=False,
+            )[0]
+            assert row == {"exact": [2**53 - 1], "expanded": [1e20]}
+            assert type(row["exact"][0]) is int
+            assert type(row["expanded"][0]) is float
+            with pytest.raises(melddb.errors.ValidationError, match="finite floating-point"):
+                db.sql("SELECT '1e400'::jsonb", write=False)
+    assert not any("closure" in record.message for record in caplog.records
+                   if record.name == "psycopg")
 
 
 def test_sqlite_capability_failure_closes_connection(monkeypatch):
