@@ -1,4 +1,5 @@
 """Two concrete drivers. Internal SQL uses qmarks; raw SQL stays native."""
+import json
 import sqlite3
 from contextlib import suppress
 from pathlib import Path
@@ -11,6 +12,12 @@ from .errors import (
     UnsupportedError,
     ValidationError,
 )
+from .values import portable_json_integer
+
+
+def _load_postgres_json(data):
+    # Psycopg can reuse loader classes when the callable has no closure.
+    return json.loads(data, parse_int=portable_json_integer)
 
 
 def quote(name):
@@ -81,12 +88,9 @@ class Backend:
                     raise UnsupportedError("Install melddb[postgres]") from exc
                 self.conn = psycopg.connect(target, autocommit=True)
                 self.conn.execute("SELECT set_config('lock_timeout',%s,false)", (f"{int(timeout * 1000)}ms",))
-                import json
-
                 from psycopg.types.json import set_json_loads
 
-                from .values import portable_json_integer
-                set_json_loads(lambda data: json.loads(data, parse_int=portable_json_integer), self.conn)
+                set_json_loads(_load_postgres_json, self.conn)
             else:
                 if journal_mode not in (None, "wal", "delete"):
                     raise ValidationError("journal_mode must be None, 'wal', or 'delete'")
@@ -103,7 +107,6 @@ class Backend:
                 uri = Path(target).resolve().as_uri() + "?mode=ro" if readonly else str(target)
                 self.conn = sqlite3.connect(uri, timeout=timeout, autocommit=True,
                                             uri=readonly)
-                import json
                 # Version alone does not establish JSON path correctness. Some
                 # older distributions silently miss quoted keys, including in
                 # constraint triggers; reject them before changing configuration.

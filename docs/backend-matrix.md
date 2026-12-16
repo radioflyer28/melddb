@@ -20,7 +20,7 @@ PostgreSQL remains experimental, even where the shared tests pass.
 | Raw SQL identity invariants | NOT NULL plus immutable-ID trigger | Primary key plus immutable-ID trigger |
 | Physical backup | Complete SQL database, including application-owned objects | Unsupported |
 | Logical import | Managed-only restore; application-owned exclusions stay absent | Mixed creation-only proof fixture; same managed-only boundary |
-| Structural check | Integrity/FK, generated structures, declared constraints and migration checksums | Metadata version, migration checksums and table existence only |
+| Structural check | Integrity/FK, generated structures, declared constraints and migration checksums | Format and checksums, managed mappings, tables, columns, primary and foreign keys, generated checks and incoming indexes. See [coverage and limitations](inspection-and-recovery.md#experimental-postgresql-checks). |
 | Application-owned SQL | SQLite dialect, constraints, mixed transactions, and explicit read intent | PostgreSQL dialect and Psycopg parameters; experimental mixed-transaction proof |
 | Transaction-scoped bulk SQL | Native `executemany`, single-pass input, aggregate row count, atomic rollback, no result rows | Psycopg `executemany`; same public contract in configured PostgreSQL 17/18 proof jobs |
 | Runtime settings | Effective SQLite version/journal/synchronous/FK report; explicit WAL/DELETE selection | Unsupported |
@@ -65,6 +65,9 @@ Other otherwise-compatible runtimes use DELETE for new files unless WAL is expli
 requested, in which case open fails. This is a runtime policy, not PostgreSQL behavior.
 
 ## Run the proof
+
+See the [PostgreSQL 17 and 18 inspection results](evidence/postgresql-inspection-2026-12-15.md)
+for the tested versions, drift cases, skips and limits.
 
 Start a disposable PostgreSQL 17 or 18 database. Set MELDDB_TEST_POSTGRES to
 its connection string, then run:

@@ -1,10 +1,45 @@
-"""Read-only verification of managed SQLite structures against their declarations."""
+"""Read-only verification of managed structures against their declarations."""
 import hashlib
 import json
 
 from .backend import quote
-from .errors import MeldDBError, ValidationError
+from .errors import MeldDBError, MigrationError, ValidationError
 from .values import encode
+
+
+def _postgres_declarations(objects, errors):
+    from .database import physical
+    from .migrations import validate_operation
+
+    declarations = {}
+    for obj in objects:
+        spec = obj["schema"]
+        if not isinstance(spec, dict):
+            raise ValueError("Invalid managed declaration")
+        declaration = {k: v for k, v in spec.items() if k != "constraints"}
+        validate_operation(declaration)
+        name = obj["name"]
+        if declaration["op"] not in ("collection", "table", "relationship"):
+            raise ValueError("Expected a managed object declaration")
+        if name != declaration["name"] or obj["physical"] != physical(name):
+            errors.append({"code": "physical_mapping", "name": name})
+            continue
+        rules = spec.get("constraints", [])
+        if not isinstance(rules, list):
+            raise ValueError("Invalid managed constraints")
+        for rule in rules:
+            validate_operation(rule)
+            if rule["name"] != name or rule["op"] not in ("require", "type", "index"):
+                raise ValueError("Invalid managed constraint")
+        if rules:
+            errors.append({"code": "unsupported_check", "name": name, "type": "constraints"})
+        declarations[name] = declaration
+    for spec in declarations.values():
+        if spec["op"] == "relationship":
+            for endpoint in (spec["source"], spec["target"]):
+                if endpoint not in declarations or declarations[endpoint]["op"] == "relationship":
+                    raise ValueError("Invalid relationship endpoint")
+    return declarations
 
 
 def structural_errors(db):
@@ -15,20 +50,33 @@ def structural_errors(db):
     errors = []
     try:
         description = db._inspect()
+    except (MeldDBError, ValueError, TypeError, KeyError) as exc:
+        if be.pg and isinstance(exc, MeldDBError) and not isinstance(exc, MigrationError):
+            raise
+        return [{"code": "invalid_metadata", "message": str(exc)}]
+    try:
         for revision in description["migrations"]:
             operations = json.loads(revision["operations"])
             if not isinstance(operations, list):
                 raise ValueError("Migration operations must be a list")
             for operation in operations:
                 validate_operation(operation)
+                if be.pg and operation["op"] in ("require", "type", "index"):
+                    errors.append({"code": "unsupported_check", "id": revision["id"],
+                                   "type": operation["op"]})
             checksum = hashlib.sha256(encode(operations).encode()).hexdigest()
             if checksum != revision["checksum"]:
                 errors.append({"code": "migration_checksum", "id": revision["id"]})
         if be.pg:
-            for obj in description["objects"]:
-                if not be.exists(obj["physical"]):
-                    errors.append({"code": "missing_table", "name": obj["physical"]})
-            return errors
+            declarations = _postgres_declarations(description["objects"], errors)
+    except (ValidationError, ValueError, TypeError, KeyError) as exc:
+        errors.append({"code": "invalid_metadata", "message": str(exc)})
+        return errors
+    if be.pg:
+        from .postgres_inspection import check_structures
+
+        return errors + check_structures(be, declarations)
+    try:
         if not be.exists(META):
             return errors
         # Reuse supported DDL generation in an isolated, empty database. No user
