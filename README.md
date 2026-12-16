@@ -13,28 +13,30 @@ objects, automatic flushing, or lazy loading.
 > macOS qualification remains open. PostgreSQL is experimental. See the
 > [beta guide](docs/beta-testing.md) before adopting it.
 
+## Documentation
+
+Start at the [documentation index](docs/README.md), or choose a section:
+
+- [User Guide](docs/user-guide/README.md): installation and application workflows.
+- [API Reference](docs/api-reference/README.md): operation semantics and backend contracts.
+- [Contributor Guide](docs/contributor-guide/README.md): development, tests and releases.
+- [Historical Plans](docs/history/README.md): original delivery plans and archived changes.
+- [Verification Evidence](docs/evidence/README.md): dated results and qualification limits.
+
 ## Install locally
 
-Python 3.12 or newer is required. The core package has no third-party runtime
-dependencies. No package has been published; install from your local checkout:
+Use uv and Python 3.12 or newer. The core package has no third-party runtime
+dependencies. From the repository root, install the locked checkout environment:
 
 ```console
-python -m venv .venv
+uv sync --frozen
+uv run --frozen python -c "import melddb, sqlite3; print(melddb.__file__); print(sqlite3.sqlite_version)"
 ```
 
-Activate with `.venv\Scripts\Activate.ps1` in Windows PowerShell, or
-`source .venv/bin/activate` on macOS/Linux. From the repository root, run:
-
-```console
-python -m pip install .
-python -c "import sqlite3; print(sqlite3.sqlite_version)"
-```
-
-For a pinned beta artifact instead, install the provided wheel:
-
-```console
-python -m pip install ./dist/melddb-0.1.0rc1-py3-none-any.whl
-```
+uv manages the environment without shell activation. See
+[installation with uv](docs/user-guide/installation.md) to add MeldDB to a
+separate application, install a supplied beta wheel, or enable PostgreSQL.
+These workflows do not assume an index release.
 
 SQLite 3.38+ is required, but the version alone is insufficient. MeldDB checks
 required JSON-path behavior on open and raises `UnsupportedError` if the loaded
@@ -209,10 +211,10 @@ targets. See the [application-owned SQL contract](docs/application-owned-sql.md)
 For an existing database, the installed CLI can inspect or create recovery artifacts:
 
 ```console
-melddb inspect project.db
-melddb check project.db
-melddb backup project.db project-backup.db
-melddb export project.db project-export.json
+uv run melddb inspect project.db
+uv run melddb check project.db
+uv run melddb backup project.db project-backup.db
+uv run melddb export project.db project-export.json
 ```
 
 Use fresh artifact destinations. A physical SQLite backup contains the complete
@@ -230,7 +232,8 @@ See [recovery procedures](docs/inspection-and-recovery.md) and
 ## Experimental PostgreSQL
 
 Install its optional dependency from the checkout with
-`python -m pip install ".[postgres]"`. Use `melddb.connect(url)` with a PostgreSQL
+`uv sync --frozen --extra postgres`; retain `--extra postgres` on checkout
+`uv run` commands that need it. Use `melddb.connect(url)` with a PostgreSQL
 connection URL supplied by your application configuration, or
 `melddb.connect(url, readonly=True)` when every transaction must be read-only. The
 same supported operations use this handle, but isolation and concurrency are
@@ -246,8 +249,8 @@ SQLite-only. libSQL and a production TypeScript SDK are future work.
 From the checkout after installation, use a **new output directory for each run**:
 
 ```console
-python examples/workflows.py .demo-first-run
-python examples/query_crud.py .demo-query-run
+uv run --frozen python examples/workflows.py .demo-first-run
+uv run --frozen python examples/query_crud.py .demo-query-run
 ```
 
 [workflows.py](examples/workflows.py) demonstrates settings, address-book rows,
@@ -257,19 +260,13 @@ updates, and conflicts. More examples cover [relationships](examples/dependencie
 [schema evolution](examples/schema_evolution.py), [recovery](examples/recovery.py),
 and [logical transfer](examples/logical_transfer.py).
 
-- [Beta guide and feedback checklist](docs/beta-testing.md)
-- [Queries and CRUD reference](docs/queries-and-crud.md)
-- [Application-owned SQL tables](docs/application-owned-sql.md)
-- [Relationships](docs/relationships.md) and [migrations](docs/migrations.md)
-- [Inspection and recovery](docs/inspection-and-recovery.md)
-- [Logical format and portability](docs/logical-format.md)
-- [SQLite runtime configuration and maintenance](docs/sqlite-runtime.md)
-- [Release qualification](docs/release-qualification.md) and [validation](docs/validation.md)
-- [Product comparison](docs/gate-a.md), [delivery plan](docs/implementation-plan.md),
-  and [future roadmap](docs/roadmap.md)
+Continue through the [User Guide](docs/user-guide/README.md) for a learning
+sequence or the [API Reference](docs/api-reference/README.md) for detailed
+contracts. The [roadmap](docs/roadmap.md) is separate from
+[historical plans](docs/history/README.md) and [test evidence](docs/evidence/README.md).
 
-Cacheness is a prospective consumer of MeldDB. Its adapter and end-to-end
-integration belong in the Cacheness repository; MeldDB stays independent.
+MeldStore consumes MeldDB's SQL and transaction contracts. Blob storage and
+end-to-end consumer qualification belong in MeldStore; MeldDB stays independent.
 
 ## License
 
@@ -278,7 +275,11 @@ their own licenses. The core remains free of third-party runtime dependencies.
 
 ## Development
 
+See the [Contributor Guide](docs/contributor-guide/README.md) for setup,
+cross-repository responsibilities and release validation.
+
 ```console
+uv sync --frozen --extra test
 uv run --extra test pytest
 uv run --extra test ruff check .
 ```

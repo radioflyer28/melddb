@@ -1,5 +1,7 @@
 # Application-owned SQL tables
 
+[Documentation](README.md) / [API Reference](api-reference/README.md)
+
 MeldDB supports ordinary application-owned SQL tables in the same database as
 MeldDB-managed documents, tables, and relationships. An application-owned table
 remains ordinary database schema: MeldDB can query and mutate it through explicit

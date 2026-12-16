@@ -1,5 +1,7 @@
 # Inspection and recovery
 
+[Documentation](README.md) / [API Reference](api-reference/README.md)
+
 `db.inspect()` returns logical-to-physical mappings, managed declarations,
 recorded migrations and application-owned table names under `external_tables`.
 `db.check()` checks the database

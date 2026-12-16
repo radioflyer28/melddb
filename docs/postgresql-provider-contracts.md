@@ -1,5 +1,7 @@
 # PostgreSQL provider corrections
 
+[Documentation](README.md) / [API Reference](api-reference/README.md)
+
 MeldStore's November 11, 2026 provider fixture at revision
 `fa74f11efffc0ab182984e949c0d09fe1e9a1244` found transaction-control escapes and
 misclassified disconnects (34 passed, 27 failed). The linked OpenSpec changes are

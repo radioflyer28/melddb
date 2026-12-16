@@ -1,5 +1,7 @@
 # Explicit schema evolution
 
+[Documentation](README.md) / [API Reference](api-reference/README.md)
+
 Use `db.migrate(Migration("001", (...operations...)), ...)`. IDs are nonempty
 strings ordered lexicographically with case-sensitive binary ordering on both
 backends. Zero-pad numerical IDs. Operations use the constructors in

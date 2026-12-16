@@ -1,5 +1,7 @@
 # Controlled beta testing
 
+[Documentation](README.md) / [User Guide](user-guide/README.md)
+
 MeldDB 0.1.0rc1 is ready for deliberate user evaluation, not a supported release.
 Gate C remains open for macOS Python 3.12-3.14 qualification. Existing evidence
 covers Windows/Linux Python 3.12-3.14; PostgreSQL 17/18 remains an experimental
@@ -8,10 +10,11 @@ versions and artifact hashes and [the matrix](backend-matrix.md) for backend lim
 
 ## Start with one real workflow
 
-Follow [the README](../README.md) to install from a checkout or a provided wheel.
-There is no published package or public issue tracker configured for this local
-repository. Record which artifact or Git revision you used. Documentation in a
-newer checkout may differ from the README bundled in an older wheel/sdist.
+Follow the [uv installation guide](user-guide/installation.md) to install from a
+checkout or a provided wheel. Record which artifact or Git revision you used.
+Documentation in a newer checkout may differ from the README bundled in an older
+wheel/sdist. Dated release and setup statements in qualification reports describe
+their original checkpoint, not the current repository configuration.
 
 Start with reproducible or backed-up data and one bounded application workload:
 
@@ -26,7 +29,7 @@ example is not a substitute for checking the records your application expects.
 
 ## Preserve a recovery path
 
-Use `melddb backup source.db fresh-backup.db` for SQLite physical backup; do not
+Use `uv run melddb backup source.db fresh-backup.db` for SQLite physical backup; do not
 copy an active WAL database file. Open the resulting database, run `check()`, and
 verify application records before relying on it. Use logical export/import for
 managed-data transfer into a new or empty destination; external tables are excluded.
