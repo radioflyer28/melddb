@@ -2,12 +2,10 @@
 
 [Documentation](README.md) / [User Guide](user-guide/README.md)
 
-MeldDB v0.1.0rc1 is for controlled testing. The [qualified library revision](https://github.com/radioflyer28/melddb/actions/runs/49624506858)
-passed CI on Windows, Linux and macOS with Python 3.12–3.14.
-PostgreSQL 17 and 18 remain experimental. See the [backend matrix](backend-matrix.md)
-for limits. Use the [GitHub prerelease](https://github.com/radioflyer28/melddb/releases/tag/v0.1.0rc1)
-for current downloads and checksums. The [S11 reports](release-qualification.md)
-describe earlier builds that share this version number.
+MeldDB v0.1.0rc1 is for controlled testing. The [published artifacts and
+checksums](evidence/release-0.1.0rc1-2026-12-17.md) include results for Windows,
+Linux and macOS with Python 3.12–3.14. PostgreSQL 17 and 18 remain experimental.
+See the [backend matrix](backend-matrix.md) for limits.
 
 ## Start with one real workflow
 
@@ -70,5 +68,4 @@ Send reports through the project maintainer's agreed channel. Include:
 
 Prioritize reproducible correctness/recovery problems, then repeated API friction
 and measured regressions. Beta feedback should inform full PostgreSQL work before
-expanding into more backends or abstractions. Feature development remains paused
-until requested; beta preparation does not close release gates or publish artifacts.
+expanding into more backends or abstractions.

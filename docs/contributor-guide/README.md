@@ -19,7 +19,10 @@ uv build
 
 Run the test and lint commands before declaring a change complete. Report
 optional/backend skips; SQLite-only results do not qualify PostgreSQL.
-Building artifacts does not publish them.
+Before release, check that the source archive includes the lockfile, the
+documentation and its linked OpenSpec pages. Compare downloads against the
+[publication record](../evidence/release-0.1.0rc1-2026-12-17.md) only for the
+original release. Local rebuilds can differ. Building artifacts does not publish them.
 
 For a disposable PostgreSQL test database, follow
 [conformance setup](../backend-matrix.md#run-the-proof). Use the

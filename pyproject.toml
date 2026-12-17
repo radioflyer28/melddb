@@ -12,6 +12,11 @@ license = "Apache-2.0"
 license-files = ["LICENSE"]
 dependencies = []
 
+[project.urls]
+Repository = "https://github.com/radioflyer28/melddb"
+Documentation = "https://github.com/radioflyer28/melddb/blob/main/docs/README.md"
+Issues = "https://github.com/radioflyer28/melddb/issues"
+
 [project.optional-dependencies]
 postgres = ["psycopg[binary]>=3.2,<4"]
 test = ["pytest>=8", "hypothesis>=6", "sqlalchemy>=2,<3", "build>=1", "ruff>=0.12"]

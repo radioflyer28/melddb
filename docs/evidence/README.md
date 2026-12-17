@@ -9,8 +9,9 @@ capability boundaries.
 
 | Record | Evidence |
 | --- | --- |
+| [Published v0.1.0rc1](release-0.1.0rc1-2026-12-17.md) | GitHub downloads, checksums and installation results. |
 | [Local validation history](../validation.md) | Slice checks, transaction hardening and runtime-management results. |
-| [Release qualification](../release-qualification.md) | Candidate artifacts, platform coverage, remaining gates and reproduction. |
+| [S11 qualification and reproduction](../release-qualification.md) | Candidate artifacts, platform coverage, remaining gates and reproduction. |
 | [Product comparison](../gate-a.md) | Scoped comparison with direct-driver/application alternatives. |
 | [PostgreSQL provider corrections](../postgresql-provider-contracts.md#qualification-boundary) | Provider conformance and downstream qualification boundary. |
 | [Explicit constraint validation](../constraint-validation.md) | Dated SQLite/PostgreSQL validation-method checks alongside its contract. |

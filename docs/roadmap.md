@@ -24,9 +24,9 @@ Its [provider checks](https://github.com/radioflyer28/MeldStore/blob/v0.2.0rc1/d
 cover adoption of the PostgreSQL JSON loader fix and expanded structural
 inspection. The previous MeldStore v0.1.0rc3 used
 `01e27441d7512f85663c8a86986429d62a69bff9`.
-This does not announce a new MeldDB package release or close every historical
-release gate. [S11 release qualification](release-qualification.md) remains the
-record of that earlier candidate and its artifact hashes.
+The [standalone MeldDB v0.1.0rc1 prerelease](evidence/release-0.1.0rc1-2026-12-17.md)
+ships the same library code as MeldStore's pin. The earlier
+[S11 qualification](release-qualification.md) records separate local builds.
 
 The December 16 [MeldStore format 2 trial](https://github.com/radioflyer28/MeldStore/blob/v0.2.0rc1/docs/evidence/format-2-workload-2026-12-16.md)
 passed all 103 operations across direct SQLite, MeldDB SQLite and MeldDB
