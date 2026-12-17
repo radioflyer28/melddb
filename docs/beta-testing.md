@@ -2,16 +2,17 @@
 
 [Documentation](README.md) / [User Guide](user-guide/README.md)
 
-MeldDB 0.1.0rc1 is ready for deliberate user evaluation, not a supported release.
-Gate C remains open for macOS Python 3.12-3.14 qualification. Existing evidence
-covers Windows/Linux Python 3.12-3.14; PostgreSQL 17/18 remains an experimental
-portability proof. See [qualification](release-qualification.md) for exact runtime
-versions and artifact hashes and [the matrix](backend-matrix.md) for backend limits.
+MeldDB v0.1.0rc1 is for controlled testing. The [qualified library revision](https://github.com/radioflyer28/melddb/actions/runs/49624506858)
+passed CI on Windows, Linux and macOS with Python 3.12–3.14.
+PostgreSQL 17 and 18 remain experimental. See the [backend matrix](backend-matrix.md)
+for limits. Use the [GitHub prerelease](https://github.com/radioflyer28/melddb/releases/tag/v0.1.0rc1)
+for current downloads and checksums. The [S11 reports](release-qualification.md)
+describe earlier builds that share this version number.
 
 ## Start with one real workflow
 
 Follow the [uv installation guide](user-guide/installation.md) to install from a
-checkout or a provided wheel. Record which artifact or Git revision you used.
+checkout or the GitHub wheel. Record which artifact or Git revision you used.
 Documentation in a newer checkout may differ from the README bundled in an older
 wheel/sdist. Dated release and setup statements in qualification reports describe
 their original checkpoint, not the current repository configuration.

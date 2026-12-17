@@ -277,8 +277,8 @@ locally, so macOS jobs have not run. The repository must be connected to the
 chosen remote and those jobs must pass before Gate C closes. Current artifacts
 remain review candidates; publication requires a separate action.
 
-User elected to keep the repository local and pause at this checkpoint. macOS
-qualification remains intentionally pending; see next-session.md for resumption.
+macOS qualification was pending at this checkpoint. See the
+[release qualification record](release-qualification.md) for later results.
 
 ## SQLite runtime-management checkpoint
 

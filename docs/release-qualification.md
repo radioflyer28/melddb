@@ -1,9 +1,11 @@
 # v0.1.0rc1 qualification
 
-This is a review candidate, not a supported release. Gate C remains open until
-the complete OS/Python matrix has passing evidence, including macOS. No Git remote
-is configured locally, so remote CI cannot yet be dispatched. No package is
-published automatically.
+The [GitHub prerelease](https://github.com/radioflyer28/melddb/releases/tag/v0.1.0rc1)
+lists the distributed artifacts and their hashes. The S11 reports below
+record earlier local builds with the same version. At that checkpoint,
+macOS verification was pending. The [subsequent CI run](https://github.com/radioflyer28/melddb/actions/runs/49624506858)
+on the library revision used by MeldStore covered all three operating systems.
+See [installation](user-guide/installation.md) for the standalone wheel.
 
 ## SQLite capability boundary
 

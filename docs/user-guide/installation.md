@@ -4,8 +4,26 @@
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and use
 Python 3.12 or newer. The core has no third-party runtime dependencies.
-These instructions use a source checkout or a supplied beta artifact; they do
-not assume an index release.
+The [v0.1.0rc1 prerelease](https://github.com/radioflyer28/melddb/releases/tag/v0.1.0rc1)
+is distributed on GitHub. Use a fresh uv project for standalone testing.
+
+## Install the GitHub prerelease
+
+```console
+uv add "melddb @ https://github.com/radioflyer28/melddb/releases/download/v0.1.0rc1/melddb-0.1.0rc1-py3-none-any.whl"
+uv run python -c "import melddb, sqlite3; from importlib.metadata import version; print(version('melddb'), sqlite3.sqlite_version)"
+```
+
+For the experimental PostgreSQL adapter, replace `melddb @` with
+`melddb[postgres] @` in the install command. Keep the application lockfile.
+
+### Testing alongside MeldStore
+
+MeldStore v0.2.0rc1 already installs MeldDB from
+[`4eebe57`](https://github.com/radioflyer28/melddb/commit/4eebe57bcb0e3c64669c32917fd79eef608976ad).
+Its library code matches this prerelease. In that environment, use the
+existing Git dependency. Adding a second direct URL for the same package
+can cause a dependency conflict.
 
 ## Work in the MeldDB checkout
 
