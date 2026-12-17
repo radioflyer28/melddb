@@ -14,3 +14,4 @@ dist/
 *.db-wal
 .demo/
 .qualification/
+/docs/next-session.md

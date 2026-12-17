@@ -8,7 +8,6 @@ statements and proposed APIs are not current installation or support instruction
 | Record | Purpose |
 | --- | --- |
 | [Original implementation and validation plan](../implementation-plan.md) | Product invariants, S01-S11 delivery sequence and historical gates. |
-| [Session checkpoints](../next-session.md) | Earlier handoff and beta-preparation notes; not the current work queue. |
 | [Archived OpenSpec changes](../../openspec/changes/archive/) | Completed proposals, designs and task histories. |
 
 For future priorities use the maintained [roadmap](../roadmap.md).

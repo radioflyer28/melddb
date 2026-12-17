@@ -2,16 +2,15 @@
 
 [Documentation](README.md) / [User Guide](user-guide/README.md)
 
-MeldDB 0.1.0rc1 is ready for deliberate user evaluation, not a supported release.
-Gate C remains open for macOS Python 3.12-3.14 qualification. Existing evidence
-covers Windows/Linux Python 3.12-3.14; PostgreSQL 17/18 remains an experimental
-portability proof. See [qualification](release-qualification.md) for exact runtime
-versions and artifact hashes and [the matrix](backend-matrix.md) for backend limits.
+MeldDB v0.1.0rc1 is for controlled testing. The [published artifacts and
+checksums](evidence/release-0.1.0rc1-2026-12-17.md) include results for Windows,
+Linux and macOS with Python 3.12–3.14. PostgreSQL 17 and 18 remain experimental.
+See the [backend matrix](backend-matrix.md) for limits.
 
 ## Start with one real workflow
 
 Follow the [uv installation guide](user-guide/installation.md) to install from a
-checkout or a provided wheel. Record which artifact or Git revision you used.
+checkout or the GitHub wheel. Record which artifact or Git revision you used.
 Documentation in a newer checkout may differ from the README bundled in an older
 wheel/sdist. Dated release and setup statements in qualification reports describe
 their original checkpoint, not the current repository configuration.
@@ -69,5 +68,4 @@ Send reports through the project maintainer's agreed channel. Include:
 
 Prioritize reproducible correctness/recovery problems, then repeated API friction
 and measured regressions. Beta feedback should inform full PostgreSQL work before
-expanding into more backends or abstractions. Feature development remains paused
-until requested; beta preparation does not close release gates or publish artifacts.
+expanding into more backends or abstractions.

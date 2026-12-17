@@ -1,8 +1,11 @@
-include AGENTS.md
+include AGENTS.md uv.lock
 include LICENSE
 recursive-include docs *.md
+recursive-include openspec/specs *.md
+recursive-include openspec/changes/archive *.md
 recursive-include docs *.json
 recursive-include tests *.py *.json
 recursive-include examples *.py
 recursive-include validation *.py
 recursive-include compat *.ts *.json
+exclude docs/next-session.md

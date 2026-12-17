@@ -1,9 +1,14 @@
 # v0.1.0rc1 qualification
 
-This is a review candidate, not a supported release. Gate C remains open until
-the complete OS/Python matrix has passing evidence, including macOS. No Git remote
-is configured locally, so remote CI cannot yet be dispatched. No package is
-published automatically.
+Use the [publication record](evidence/release-0.1.0rc1-2026-12-17.md) to verify
+the December 17 downloads and review the release CI results.
+
+The [GitHub prerelease](https://github.com/radioflyer28/melddb/releases/tag/v0.1.0rc1)
+lists the distributed artifacts and their hashes. The S11 reports below
+record earlier local builds with the same version. At that checkpoint,
+macOS verification was pending. The [subsequent CI run](https://github.com/radioflyer28/melddb/actions/runs/49624506858)
+on the library revision used by MeldStore covered all three operating systems.
+See [installation](user-guide/installation.md) for the standalone wheel.
 
 ## SQLite capability boundary
 
@@ -19,7 +24,7 @@ Writable WAL has a separate fail-closed boundary following SQLite's WAL-reset fi
 3.51.3+, or the fixed 3.50.7 and 3.44.6 backport lines. New files fall back to DELETE
 on an otherwise compatible unqualified runtime. Explicit WAL and existing writable
 WAL files are rejected with upgrade/DELETE guidance. This policy was added after the
-recorded rc1 artifact qualification; those artifact reports are historical evidence
+S11 artifact qualification; those artifact reports are historical evidence
 and do not qualify the new API. See [SQLite runtime configuration and
 maintenance](sqlite-runtime.md).
 
@@ -40,7 +45,7 @@ Adoption provides timestamp grouping, not a demonstrated speedup at this scale.
 Sources: [RFC 9562 section 5.7](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.7),
 [Python UUID documentation](https://docs.python.org/3.14/library/uuid.html).
 
-## API review and remaining gates
+## API review and remaining gates at S11
 
 Review covers ownership, rollback/failure poisoning, detached values, bounded
 queries/traversal, raw SQL, migrations and format/backend boundaries. The design

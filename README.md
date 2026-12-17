@@ -8,10 +8,22 @@ CLI tools, and small local services.
 ordinary dictionaries and scalars. There are no model base classes, tracked
 objects, automatic flushing, or lazy loading.
 
-> MeldDB 0.1.0rc1 is a candidate for controlled beta testing, not a qualified
-> supported release. Windows/Linux Python 3.12-3.14 have qualification evidence;
-> macOS qualification remains open. PostgreSQL is experimental. See the
-> [beta guide](docs/beta-testing.md) before adopting it.
+> [MeldDB v0.1.0rc1](https://github.com/radioflyer28/melddb/releases/tag/v0.1.0rc1)
+> is a GitHub prerelease for controlled testing. SQLite is the supported
+> backend. PostgreSQL is experimental. Read the [beta guide](docs/beta-testing.md)
+> and check the [published hashes](docs/evidence/release-0.1.0rc1-2026-12-17.md)
+> before adopting it.
+
+## Install the standalone prerelease
+
+In a fresh uv project with Python 3.12 or newer, run
+
+```console
+uv add "melddb @ https://github.com/radioflyer28/melddb/releases/download/v0.1.0rc1/melddb-0.1.0rc1-py3-none-any.whl"
+```
+
+For an application using MeldStore v0.2.0rc1, keep the MeldDB Git dependency
+that MeldStore installs. See [installation options](docs/user-guide/installation.md).
 
 ## Documentation
 
@@ -35,7 +47,7 @@ uv run --frozen python -c "import melddb, sqlite3; print(melddb.__file__); print
 
 uv manages the environment without shell activation. See
 [installation with uv](docs/user-guide/installation.md) to add MeldDB to a
-separate application, install a supplied beta wheel, or enable PostgreSQL.
+separate application, install the GitHub wheel, or enable PostgreSQL.
 These workflows do not assume an index release.
 
 SQLite 3.38+ is required, but the version alone is insufficient. MeldDB checks
