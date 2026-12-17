@@ -28,25 +28,26 @@ This does not announce a new MeldDB package release or close every historical
 release gate. [S11 release qualification](release-qualification.md) remains the
 record of that earlier candidate and its artifact hashes.
 
+The December 16 [MeldStore format 2 trial](https://github.com/radioflyer28/MeldStore/blob/v0.2.0rc1/docs/evidence/format-2-workload-2026-12-16.md)
+passed all 103 operations across direct SQLite, MeldDB SQLite and MeldDB
+PostgreSQL 17.11, including both SQLite cutovers. Each adapter used
+100 synthetic Parquet files (20.04 GB) and 300,000 application links through
+public text IDs on one Windows host with S3-compatible RustFS. MeldStore
+batches `Store.find()` reads through existing public SQL. This qualification
+covers the measured deployment. PostgreSQL remains experimental in MeldDB.
+
+MeldDB registers a stable JSON loader on each PostgreSQL connection,
+preserving portable-integer validation. The experimental
+[PostgreSQL structural check](inspection-and-recovery.md#experimental-postgresql-checks)
+covers creation-time managed columns, constraints and incoming indexes.
+Applications continue to own validation of their SQL schemas.
+
 ## Next work with MeldStore
 
-1. MeldStore owns end-to-end workload qualification. Its December 16
-   [format 2 trial](https://github.com/radioflyer28/MeldStore/blob/v0.2.0rc1/docs/evidence/format-2-workload-2026-12-16.md)
-   passed all 103 operations across direct SQLite, MeldDB SQLite and MeldDB
-   PostgreSQL 17.11, including both SQLite cutovers. Each adapter used
-   100 synthetic Parquet files (20.04 GB) and 300,000 application links
-   through public text IDs on one Windows host with S3-compatible RustFS.
-   The results cover that deployment. PostgreSQL remains experimental in
-   MeldDB. MeldStore batches `Store.find()` reads through existing public SQL.
-2. The experimental [PostgreSQL structural check](inspection-and-recovery.md#experimental-postgresql-checks)
-   covers creation-time managed columns, constraints and incoming indexes.
-   Applications continue to own validation of their SQL schemas.
-3. Extend inspection alongside each new managed-schema migration operation.
+1. Extend inspection alongside each new managed-schema migration operation.
    Propose and qualify each additional capability against the backend matrix.
-
-MeldDB now registers a stable JSON loader on each PostgreSQL connection,
-preserving portable-integer validation. Qualify provider changes separately
-before changing MeldStore's exact dependency pin.
+2. Qualify provider changes separately before changing MeldStore's exact
+   dependency pin. MeldStore owns end-to-end workload qualification.
 
 Coordinate provider findings through the `meld-platform` workset containing
 MeldDB, MeldStore and the local-only `meld-platform-specs` store. Implementation
